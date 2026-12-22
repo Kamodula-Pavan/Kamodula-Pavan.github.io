@@ -30,6 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0B6B61;outline-offset:3p
 <header style="max-width:1160px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;border-bottom:1px solid #DEDBD3">
   <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#545B66">pavan kamodula / portfolio</div>
   <nav aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px">
+    <a href="#projects" style="color:#17191E;padding:10px 0">Projects</a>
     <a href="#research" style="color:#17191E;padding:10px 0">Research</a>
     <a href="#inspection" style="color:#17191E;padding:10px 0">AI inspection</a>
     <a href="#papers" style="color:#17191E;padding:10px 0">Papers</a>
@@ -82,6 +83,64 @@ a:focus-visible,button:focus-visible{outline:2px solid #0B6B61;outline-offset:3p
       <div style="font-size:15px;line-height:1.5">ICMP-flood recall with federated learning across plants</div>
       <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#545B66">Edge-IIoTset · lab manuscript</div>
     </a>
+  </div>
+</section>
+
+<section id="projects" style="max-width:1160px;margin:0 auto;padding:8px 24px 64px;display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:760px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#545B66">All projects</div>
+    <h2 style="margin:0;font-size:42px;line-height:1.08">Every project, from LLM assistants to secure biometrics</h2>
+    <p style="margin:0;font-size:17px;line-height:1.65;color:#2B2F36">Every number links to code or a test set. Projects without a public number say so.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">
+    <article style="background:#FFFFFF;border:1px solid #DEDBD3;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#545B66">LLM / VLM · manufacturing AI</div>
+      <h3 style="margin:0;font-size:19px;line-height:1.3">PCB-AOI Assistant</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#2B2F36">Finds PCB defects, explains each one with Qwen3-VL in a fixed JSON schema, and answers operators' questions in English or Chinese with cited sources.</p>
+      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:Newsreader,serif;font-size:30px;line-height:1.1">94.9% mAP</span><span style="font-size:13.5px;color:#545B66">detector on all 500 DeepPCB test boards, 15 ms on CPU; VLM results in progress</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">Qwen3-VL</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">RAG</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">prompt engineering</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">FastAPI</span></div>
+      <div style="margin-top:auto"><a href="https://github.com/Kamodula-Pavan/pcb-aoi-assistant" style="font-size:14.5px;font-weight:500;padding:6px 0">Code</a> · <a href="#inspection" style="font-size:14.5px;font-weight:500;padding:6px 0">Details</a></div>
+    </article>
+    <article style="background:#FFFFFF;border:1px solid #DEDBD3;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#545B66">Master's thesis · secure biometric AI</div>
+      <h3 style="margin:0;font-size:19px;line-height:1.3">Mamba-INN multimodal steganography</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#2B2F36">Hides a face, a fingerprint and a retina scan in one 256×256 photo and recovers them with the same weights run in reverse.</p>
+      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:Newsreader,serif;font-size:30px;line-height:1.1">100%</span><span style="font-size:13.5px;color:#545B66">of recovered faces verified by ArcFace; 2.5× fewer FLOPs than the CNN baseline</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">PyTorch</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">Mamba (SS2D)</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">invertible networks</span></div>
+      <div style="margin-top:auto"><a href="https://github.com/Kamodula-Pavan/mamba-multimodal-steganography" style="font-size:14.5px;font-weight:500;padding:6px 0">Code</a> · <a href="#research" style="font-size:14.5px;font-weight:500;padding:6px 0">Details</a></div>
+    </article>
+    <article style="background:#FFFFFF;border:1px solid #DEDBD3;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#545B66">Computer vision · deployment</div>
+      <h3 style="margin:0;font-size:19px;line-height:1.3">Industrial Defect Detection API</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#2B2F36">YOLO11n fine-tuned for six PCB defect types and shipped as a FastAPI service with PASS/FAIL verdicts, Docker, 16 tests and CI.</p>
+      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:Newsreader,serif;font-size:30px;line-height:1.1">0.952</span><span style="font-size:13.5px;color:#545B66">mAP@0.5 on the 500-image DeepPCB test set</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">YOLO11</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">FastAPI</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">Docker</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">GitHub Actions</span></div>
+      <div style="margin-top:auto"><a href="https://github.com/Kamodula-Pavan/Industrial-defect-detection-API" style="font-size:14.5px;font-weight:500;padding:6px 0">Code</a> · <a href="#inspection" style="font-size:14.5px;font-weight:500;padding:6px 0">Details</a></div>
+    </article>
+    <article style="background:#FFFFFF;border:1px solid #DEDBD3;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#545B66">Computer vision · no training data</div>
+      <h3 style="margin:0;font-size:19px;line-height:1.3">Training-free AI optical inspection</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#2B2F36">Golden-template inspection with ECC alignment, a tolerance band and topology rules; about 150 lines of OpenCV.</p>
+      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:Newsreader,serif;font-size:30px;line-height:1.1">0.929</span><span style="font-size:13.5px;color:#545B66">localisation F-score at 27 ms per board on one CPU thread</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">OpenCV</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">image registration</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">AOI</span></div>
+      <div style="margin-top:auto"><a href="https://github.com/Kamodula-Pavan/ai-optical-inspection" style="font-size:14.5px;font-weight:500;padding:6px 0">Code</a> · <a href="#inspection" style="font-size:14.5px;font-weight:500;padding:6px 0">Details</a></div>
+    </article>
+    <article style="background:#FFFFFF;border:1px solid #DEDBD3;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#545B66">Lab research · IIoT security</div>
+      <h3 style="margin:0;font-size:19px;line-height:1.3">Federated intrusion detection for factories</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#2B2F36">Plants share model weights, not network traffic; client-side ADASYN rebalances rare ICMP-flood attacks. Runs on RK3399 edge boards.</p>
+      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:Newsreader,serif;font-size:30px;line-height:1.1">55% → 99.9%</span><span style="font-size:13.5px;color:#545B66">ICMP-flood recall with federated learning</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">Flower (FedAvg)</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">ADASYN</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">edge AI</span></div>
+      <div style="margin-top:auto"><a href="https://github.com/Maohsiuhsu/DDoS" style="font-size:14.5px;font-weight:500;padding:6px 0">Lab code</a> · <a href="#iiot" style="font-size:14.5px;font-weight:500;padding:6px 0">Details</a></div>
+    </article>
+    <article style="background:#FFFFFF;border:1px solid #DEDBD3;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#545B66">Lab research · image restoration and geometry</div>
+      <h3 style="margin:0;font-size:19px;line-height:1.3">More lab research</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#2B2F36"><b>Mamba-based super-resolution</b> for low-resolution maritime surveillance imagery (co-authored manuscript), and a <b>deep feature matching pipeline</b> with SuperPoint and DISK features matched by LightGlue.</p>
+      <div style="font-size:13.5px;color:#545B66">No public numbers yet; the manuscript and code are shared on request</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">Mamba</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">super-resolution</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:#ECEAE4;border-radius:3px;padding:2px 7px">LightGlue</span></div>
+      <div style="margin-top:auto"><a href="#papers" style="font-size:14.5px;font-weight:500;padding:6px 0">Request the manuscripts</a></div>
+    </article>
   </div>
 </section>
 
