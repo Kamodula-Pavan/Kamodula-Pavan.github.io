@@ -135,7 +135,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0B6B61;outline-offset:3p
   <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
     <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#545B66">02 · AI inspection for electronics manufacturing</div>
     <h2 style="margin:0;font-size:42px;line-height:1.08">Two ways to catch PCB defects, and when to use each</h2>
-    <p style="margin:0;font-size:17px;line-height:1.65;color:#2B2F36">I built both a learned detector and a training-free inspector on the same public benchmark (DeepPCB: 500 test boards, 3,140 defects, six types), so the trade-off is measured, not guessed.</p>
+    <p style="margin:0;font-size:17px;line-height:1.65;color:#2B2F36">I built both a learned detector and a training-free inspector on the same public benchmark (DeepPCB: 500 test boards, 3,140 defects, six types), so the trade-off is measured, not guessed. On top of them, PCB-AOI Assistant adds a vision-language model that explains each finding and an assistant that answers questions with sources.</p>
   </div>
 
   <div style="display:flex;flex-wrap:wrap;gap:36px">
@@ -180,6 +180,30 @@ a:focus-visible,button:focus-visible{outline:2px solid #0B6B61;outline-offset:3p
         </table>
       </div>
       <p style="margin:2px 0 0;font-size:15px;line-height:1.6;color:#2B2F36">Use the detector when labels exist; use the template method when only a good reference board does. Timings come from different machines.</p>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:36px">
+    <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0;font-size:21px">C · PCB-AOI Assistant: a vision-language reviewer with cited answers</h3>
+      <img src="images/pcb_aoi_assistant.jpg" alt="PCB-AOI Assistant web app: a board with six boxed findings, a findings list with severity, and three panels for one finding showing the tested board, the reference board and a colour change map" style="width:100%;height:auto;border:1px solid #DEDBD3;border-radius:4px;background:#FFFFFF">
+      <p style="margin:0;font-size:16px;line-height:1.65;color:#2B2F36">A box tells an engineer where. They also need what it is, how serious it is and what the procedure says. For each finding, Qwen3-VL sees three panels (tested board, reference board, colour change map) and must answer in a fixed JSON schema: defect type, visual evidence, severity and next action. An assistant answers operators' questions in English or Chinese from the procedures and the defect log, cites its sources and drops any citation it made up.</p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:#2B2F36"><b>Result so far:</b> the reference-comparison detector underneath scores 94.9% mAP on all 500 test boards (official IoU &gt; 0.33 rule) and runs in 15 ms per board on CPU, down from 236 ms after I removed redundant feature work. The 4-prompt VLM study and the 50-question assistant benchmark run next on an RTX 5080 GPU; I will post those numbers here once they are measured.</p>
+      <a href="https://github.com/Kamodula-Pavan/pcb-aoi-assistant" style="font-size:15px;font-weight:500;padding:6px 0">Code, prompts, evaluation scripts and CI</a>
+    </div>
+    <div style="flex:1 1 320px;align-self:flex-start;display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:15px;font-weight:600">Under the hood</div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:14.5px;min-width:300px">
+          <tbody>
+            <tr style="border-bottom:1px solid #DEDBD3"><th scope="row" style="text-align:left;padding:10px 8px 10px 0;font-weight:400;color:#545B66">Vision-language model</th><td style="padding:10px 0 10px 8px">Qwen3-VL 8B, 4-bit, local (Ollama or vLLM)</td></tr>
+            <tr style="border-bottom:1px solid #DEDBD3"><th scope="row" style="text-align:left;padding:10px 8px 10px 0;font-weight:400;color:#545B66">Prompt engineering</th><td style="padding:10px 0 10px 8px">4 variants, from a bare request to detector evidence in the prompt</td></tr>
+            <tr style="border-bottom:1px solid #DEDBD3"><th scope="row" style="text-align:left;padding:10px 8px 10px 0;font-weight:400;color:#545B66">Retrieval</th><td style="padding:10px 0 10px 8px">BM25 over procedures, English and Chinese</td></tr>
+            <tr style="border-bottom:1px solid #DEDBD3"><th scope="row" style="text-align:left;padding:10px 8px 10px 0;font-weight:400;color:#545B66">Guardrails</th><td style="padding:10px 0 10px 8px">JSON schemas, whitelisted log queries, invented citations removed</td></tr>
+            <tr style="border-bottom:1px solid #DEDBD3"><th scope="row" style="text-align:left;padding:10px 8px 10px 0;font-weight:400;color:#545B66">Engineering</th><td style="padding:10px 0 10px 8px">FastAPI, web UI, Docker, 19 tests, CI</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
